@@ -1,0 +1,743 @@
+# 001번 정답 코드
+print('Hello, Python!')
+
+# 002번 정답 코드
+print('이름:', input())
+
+# 003번 정답 코드
+a, b = map(int, input().split())
+print(a + b)
+
+# 004번 정답 코드
+a, b = map(int, input().split())
+print(a + b, a - b, a * b, a // b, sep='\n')
+
+# 005번 정답 코드
+a, b = map(int, input().split())
+print(a // b, a % b)
+
+# 006번 정답 코드
+a, b = map(int, input().split())
+print(a * b)
+
+# 007번 정답 코드
+n = int(input())
+print(f'{n // 60}분 {n % 60}초')
+
+# 008번 정답 코드
+a, b, c = map(int, input().split())
+print(f'{(a + b + c) / 3:.2f}')
+
+# 009번 정답 코드
+print(f'{float(input())*9/5+32:.1f}')
+
+# 010번 정답 코드
+x, y, dx, dy = map(int, input().split())
+print(x + dx, y + dy)
+
+# 011번 정답 코드
+print('짝수' if int(input())%2 == 0 else '홀수')
+
+# 012번 정답 코드
+n = int(input())
+print('양수' if n > 0 else '음수' if n < 0 else '0')
+
+# 013번 정답 코드
+a, b = map(int, input().split())
+print('같음' if a == b else max(a, b))
+
+# 014번 정답 코드
+print('합격' if int(input())>=60 else '불합격')
+
+# 015번 정답 코드
+n = int(input())
+print('A' if n >= 90 else 'B' if n >= 80 else 'C' if n >= 70 else 'D' if n >= 60 else 'F')
+
+# 016번 정답 코드
+n = int(input())
+print('BOTH' if n % 15 == 0 else 'THREE' if n % 3 == 0 else 'FIVE' if n % 5 == 0 else 'NONE')
+
+# 017번 정답 코드
+a, b, c = sorted(map(int, input().split()))
+print('YES' if a + b > c else 'NO')
+
+# 018번 정답 코드
+y = int(input())
+print('YES' if y % 400 == 0 or (y % 4 == 0 and y % 100 != 0) else 'NO')
+
+# 019번 정답 코드
+print(sorted(map(int,input().split()))[1])
+
+# 020번 정답 코드
+a, b = input().split()
+wins = {'가위': '보', '바위': '가위', '보': '바위'}
+print('무' if a == b else '승' if wins[a] == b else '패')
+
+# 021번 정답 코드
+for i in range(1, int(input()) + 1):
+    print(i)
+
+# 022번 정답 코드
+for i in range(2, int(input()) + 1, 2):
+    print(i)
+
+# 023번 정답 코드
+t = 0
+for i in range(1, int(input()) + 1):
+    t += i
+print(t)
+
+# 024번 정답 코드
+n = int(input())
+for i in range(1, 10):
+    print(f'{n} x {i} = {n * i}')
+
+# 025번 정답 코드
+for i in range(1, int(input()) + 1):
+    print('*' * i)
+
+# 026번 정답 코드
+p = 1
+for i in range(2, int(input()) + 1):
+    p *= i
+print(p)
+
+# 027번 정답 코드
+print(sum(int(c) for c in str(int(input()))))
+
+# 028번 정답 코드
+n = int(input())
+print(*(i for i in range(1, n + 1) if n % i == 0))
+
+# 029번 정답 코드
+n = int(input())
+d = 2
+while d * d <= n and n % d != 0:
+    d += 1
+print('YES' if d * d > n else 'NO')
+
+# 030번 정답 코드
+a, b = (0, 1)
+nums = []
+for _ in range(int(input())):
+    nums.append(a)
+    a, b = (b, a + b)
+print(*nums)
+
+# 031번 정답 코드
+print(input()[::-1])
+
+# 032번 정답 코드
+print(input().swapcase())
+
+# 033번 정답 코드
+print(sum(c in 'aeiou' for c in input().lower()))
+
+# 034번 정답 코드
+print(len(input().split()))
+
+# 035번 정답 코드
+s = input()
+print(s.count(input()))
+
+# 036번 정답 코드
+s = input().replace(' ', '').lower()
+print('YES' if s == s[::-1] else 'NO')
+
+# 037번 정답 코드
+print(max(input().split(),key=len))
+
+# 038번 정답 코드
+s = input()
+parts = []
+prev = s[0]
+count = 0
+for c in s:
+    if c != prev:
+        parts.append(prev + str(count))
+        prev = c
+        count = 0
+    count += 1
+parts.append(prev + str(count))
+print(''.join(parts))
+
+# 039번 정답 코드
+print(''.join(c if c==' ' else chr((ord(c)-96)%26+97) for c in input()))
+
+# 040번 정답 코드
+balance = 0
+valid = True
+for c in input():
+    balance += 1 if c == '(' else -1
+    if balance < 0:
+        valid = False
+        break
+print('YES' if valid and balance == 0 else 'NO')
+
+# 041번 정답 코드
+a = list(map(int, input().split()))
+print(min(a), max(a))
+
+# 042번 정답 코드
+a = list(map(int, input().split()))
+total = sum(a)
+print(sum((x * len(a) > total for x in a)))
+
+# 043번 정답 코드
+seen = set()
+result = []
+for x in map(int, input().split()):
+    if x not in seen:
+        seen.add(x)
+        result.append(x)
+print(*result)
+
+# 044번 정답 코드
+print(sorted(set(map(int,input().split())))[-2])
+
+# 045번 정답 코드
+print(*sorted(input().split(),key=lambda s:(len(s),s)))
+
+# 046번 정답 코드
+a = sorted(map(int, input().split()))
+n = len(a)
+print(f'{(a[(n - 1) // 2] + a[n // 2]) / 2:.1f}')
+
+# 047번 정답 코드
+a = input().split()
+print(*a[-1:] + a[:-1])
+
+# 048번 정답 코드
+r, c = map(int, input().split())
+for _ in range(r):
+    print(sum(map(int, input().split())))
+
+# 049번 정답 코드
+r, c = map(int, input().split())
+a = [list(map(int, input().split())) for _ in range(r)]
+for row in zip(*a):
+    print(*row)
+
+# 050번 정답 코드
+r, c = map(int, input().split())
+a = [list(map(int, input().split())) for _ in range(r)]
+for row in a:
+    print(*(x + y for x, y in zip(row, map(int, input().split()))))
+
+# 051번 정답 코드
+print(len(set(map(int,input().split()))))
+
+# 052번 정답 코드
+a = set(map(int, input().split()))
+b = set(map(int, input().split()))
+print(*(sorted(a & b) or ['NONE']))
+
+# 053번 정답 코드
+a = set(map(int, input().split()))
+b = set(map(int, input().split()))
+print(*(sorted(a ^ b) or ['NONE']))
+
+# 054번 정답 코드
+d = {}
+for w in input().split():
+    d[w] = d.get(w, 0) + 1
+for w in sorted(d):
+    print(w, d[w])
+
+# 055번 정답 코드
+d = {}
+for x in map(int, input().split()):
+    d[x] = d.get(x, 0) + 1
+print(min(d, key=lambda x: (-d[x], x)))
+
+# 056번 정답 코드
+d = {}
+for _ in range(int(input())):
+    name, score = input().split()
+    d[name] = int(score)
+print(d.get(input(), '없음'))
+
+# 057번 정답 코드
+d = {}
+for _ in range(int(input())):
+    name, n = input().split()
+    d[name] = d.get(name, 0) + int(n)
+for name in sorted(d):
+    print(name, d[name])
+
+# 058번 정답 코드
+d = {}
+for _ in range(int(input())):
+    name, subject = input().split()
+    d.setdefault(name, set()).add(subject)
+for name in sorted(d):
+    print(name, len(d[name]))
+
+# 059번 정답 코드
+print('YES' if sorted(input())==sorted(input()) else 'NO')
+
+# 060번 정답 코드
+d = {}
+for _ in range(int(input())):
+    name, s = input().split()
+    d[name] = int(s)
+best = max(d.values())
+for name in sorted(d):
+    if d[name] == best:
+        print(name)
+
+# 061번 정답 코드
+def max_of_three(a,b,c):
+    return max(a,b,c)
+print(max_of_three(*map(int,input().split())))
+
+# 062번 정답 코드
+def gcd(a, b):
+    while b:
+        a, b = (b, a % b)
+    return a
+print(gcd(*map(int, input().split())))
+
+# 063번 정답 코드
+def gcd(a, b):
+    while b:
+        a, b = (b, a % b)
+    return a
+
+def lcm(a, b):
+    return a // gcd(a, b) * b
+print(lcm(*map(int, input().split())))
+
+# 064번 정답 코드
+def is_prime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+print(sum((is_prime(i) for i in range(2, int(input()) + 1))))
+
+# 065번 정답 코드
+def count_chars(s):
+    a = d = o = 0
+    for c in s:
+        if c.isalpha():
+            a += 1
+        elif c.isdigit():
+            d += 1
+        else:
+            o += 1
+    return (a, d, o)
+print(*count_chars(input()))
+
+# 066번 정답 코드
+def factorial(n):
+    return 1 if n<2 else n*factorial(n-1)
+print(factorial(int(input())))
+
+# 067번 정답 코드
+def digit_sum(n):
+    return n if n<10 else n%10+digit_sum(n//10)
+print(digit_sum(int(input())))
+
+# 068번 정답 코드
+def binary(n):
+    return str(n) if n<2 else binary(n//2)+str(n%2)
+print(binary(int(input())))
+
+# 069번 정답 코드
+def interval_sum(a, l, r):
+    return sum(a[l - 1:r])
+a = list(map(int, input().split()))
+for _ in range(int(input())):
+    l, r = map(int, input().split())
+    print(interval_sum(a, l, r))
+
+# 070번 정답 코드
+def calculate(a, op, b):
+    if op == '+':
+        return a + b
+    if op == '-':
+        return a - b
+    if op == '*':
+        return a * b
+    return a // b if b else 'ERROR'
+a, op, b = input().split()
+print(calculate(int(a), op, int(b)))
+
+# 071번 정답 코드
+try:
+    print(int(input()))
+except ValueError:
+    print('INVALID')
+
+# 072번 정답 코드
+for _ in range(int(input())):
+    try:
+        a, b = map(int, input().split())
+        print(a // b)
+    except (ValueError, ZeroDivisionError):
+        print('ERROR')
+
+# 073번 정답 코드
+print(sum(bool(input().strip()) for _ in range(int(input()))))
+
+# 074번 정답 코드
+n = int(input())
+input()
+scores = []
+for _ in range(n):
+    name, score = input().split(',')
+    scores.append(int(score))
+print(max(scores))
+print(f'{sum(scores) / n:.2f}')
+
+# 075번 정답 코드
+d = {'INFO': 0, 'WARN': 0, 'ERROR': 0}
+for _ in range(int(input())):
+    level = input().split(maxsplit=1)[0]
+    if level in d:
+        d[level] += 1
+print(d['INFO'], d['WARN'], d['ERROR'])
+
+# 076번 정답 코드
+total = 0
+for _ in range(int(input())):
+    name, price, qty = input().split(',')
+    total += int(price) * int(qty)
+print(total)
+
+# 077번 정답 코드
+class Rectangle:
+
+    def __init__(self, w, h):
+        self.w, self.h = (w, h)
+
+    def area(self):
+        return self.w * self.h
+
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+r = Rectangle(*map(int, input().split()))
+print(r.area(), r.perimeter())
+
+# 078번 정답 코드
+class ScoreBoard:
+
+    def __init__(self):
+        self.scores = []
+
+    def add(self, score):
+        self.scores.append(score)
+
+    def highest(self):
+        return max(self.scores)
+board = ScoreBoard()
+for x in map(int, input().split()):
+    board.add(x)
+print(board.highest())
+
+# 079번 정답 코드
+stock = {}
+for _ in range(int(input())):
+    op, name, q = input().split()
+    q = int(q)
+    old = stock.get(name, 0)
+    if op == 'ADD':
+        stock[name] = old + q
+    elif old >= q:
+        stock[name] = old - q
+available = [name for name in sorted(stock) if stock[name] > 0]
+if not available:
+    print('EMPTY')
+for name in available:
+    print(name, stock[name])
+
+# 080번 정답 코드
+class Account:
+
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, x):
+        self.balance += x
+
+    def withdraw(self, x):
+        if x <= self.balance:
+            self.balance -= x
+balance, n = map(int, input().split())
+account = Account(balance)
+for _ in range(n):
+    op, amount = input().split()
+    if op == 'DEPOSIT':
+        account.deposit(int(amount))
+    else:
+        account.withdraw(int(amount))
+print(account.balance)
+
+# 081번 정답 코드
+a = list(map(int, input().split()))
+target = int(input())
+lo, hi = (0, len(a) - 1)
+result = -1
+while lo <= hi:
+    m = (lo + hi) // 2
+    if a[m] == target:
+        result = m
+        break
+    if a[m] < target:
+        lo = m + 1
+    else:
+        hi = m - 1
+print(result)
+
+# 082번 정답 코드
+a = list(map(int, input().split()))
+target = int(input())
+lo, hi = (0, len(a))
+while lo < hi:
+    m = (lo + hi) // 2
+    if a[m] < target:
+        lo = m + 1
+    else:
+        hi = m
+print(lo if lo < len(a) and a[lo] == target else -1)
+
+# 083번 정답 코드
+a = list(map(int, input().split()))
+target = int(input())
+seen = set()
+found = False
+for x in a:
+    if target - x in seen:
+        found = True
+        break
+    seen.add(x)
+print('YES' if found else 'NO')
+
+# 084번 정답 코드
+p = [0]
+for x in map(int, input().split()):
+    p.append(p[-1] + x)
+for _ in range(int(input())):
+    l, r = map(int, input().split())
+    print(p[r] - p[l - 1])
+
+# 085번 정답 코드
+a = list(map(int, input().split()))
+k = int(input())
+window = sum(a[:k])
+best = window
+for i in range(k, len(a)):
+    window += a[i] - a[i - k]
+    best = max(best, window)
+print(best)
+
+# 086번 정답 코드
+pairs = {')': '(', ']': '[', '}': '{'}
+stack = []
+valid = True
+for c in input():
+    if c in '([{':
+        stack.append(c)
+    elif not stack or stack.pop() != pairs[c]:
+        valid = False
+        break
+print('YES' if valid and (not stack) else 'NO')
+
+# 087번 정답 코드
+queue = []
+head = 0
+for _ in range(int(input())):
+    cmd = input().split()
+    if cmd[0] == 'JOIN':
+        queue.append(cmd[1])
+    elif head < len(queue):
+        print(queue[head])
+        head += 1
+    else:
+        print('EMPTY')
+
+# 088번 정답 코드
+s = []
+for t in input().split():
+    if t not in ('+', '-', '*'):
+        s.append(int(t))
+    else:
+        b = s.pop()
+        a = s.pop()
+        s.append(a + b if t == '+' else a - b if t == '-' else a * b)
+print(s[0])
+
+# 089번 정답 코드
+n, m = map(int, input().split())
+g = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v = map(int, input().split())
+    g[u].append(v)
+    g[v].append(u)
+seen = set()
+total = 0
+for root in range(1, n + 1):
+    if root in seen:
+        continue
+    total += 1
+    seen.add(root)
+    stack = [root]
+    while stack:
+        for v in g[stack.pop()]:
+            if v not in seen:
+                seen.add(v)
+                stack.append(v)
+print(total)
+
+# 090번 정답 코드
+r, c = map(int, input().split())
+grid = [input() for _ in range(r)]
+start = next(((i, j) for i in range(r) for j in range(c) if grid[i][j] == 'S'))
+queue = [(start[0], start[1], 0)]
+seen = {start}
+head = 0
+answer = -1
+while head < len(queue):
+    i, j, d = queue[head]
+    head += 1
+    if grid[i][j] == 'E':
+        answer = d
+        break
+    for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        x, y = (i + di, j + dj)
+        if 0 <= x < r and 0 <= y < c and (grid[x][y] != '#') and ((x, y) not in seen):
+            seen.add((x, y))
+            queue.append((x, y, d + 1))
+print(answer)
+
+# 091번 정답 코드
+n = int(input())
+a, b = (1, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+print(a)
+
+# 092번 정답 코드
+coins = list(map(int, input().split()))
+target = int(input())
+dp = [0] + [target + 1] * target
+for x in range(1, target + 1):
+    for coin in coins:
+        if coin <= x:
+            dp[x] = min(dp[x], dp[x - coin] + 1)
+print(dp[target] if dp[target] <= target else -1)
+
+# 093번 정답 코드
+a = list(map(int, input().split()))
+end = best = a[0]
+for x in a[1:]:
+    end = max(x, end + x)
+    best = max(best, end)
+print(best)
+
+# 094번 정답 코드
+r, c = map(int, input().split())
+dp = [0] * c
+dp[0] = 1
+for _ in range(r):
+    row = input()
+    for j in range(c):
+        if row[j] == '#':
+            dp[j] = 0
+        elif j > 0:
+            dp[j] += dp[j - 1]
+print(dp[-1])
+
+# 095번 정답 코드
+n, w = map(int, input().split())
+dp = [0] * (w + 1)
+for _ in range(n):
+    weight, value = map(int, input().split())
+    for cap in range(w, weight - 1, -1):
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)
+print(dp[w])
+
+# 096번 정답 코드
+a = list(map(int, input().split()))
+tails = []
+for x in a:
+    lo, hi = (0, len(tails))
+    while lo < hi:
+        m = (lo + hi) // 2
+        if tails[m] < x:
+            lo = m + 1
+        else:
+            hi = m
+    if lo == len(tails):
+        tails.append(x)
+    else:
+        tails[lo] = x
+print(len(tails))
+
+# 097번 정답 코드
+a = input()
+b = input()
+dp = list(range(len(b) + 1))
+for i, x in enumerate(a, 1):
+    row = [i]
+    for j, y in enumerate(b, 1):
+        row.append(min(row[-1] + 1, dp[j] + 1, dp[j - 1] + (x != y)))
+    dp = row
+print(dp[-1])
+
+# 098번 정답 코드
+a = list(map(int, input().split()))
+target = int(input())
+ways = {0: 1}
+for x in a:
+    added = {}
+    for s, count in ways.items():
+        if s + x <= target:
+            added[s + x] = count
+    for s, count in added.items():
+        ways[s] = ways.get(s, 0) + count
+print(ways.get(target, 0))
+
+# 099번 정답 코드
+n = int(input())
+full = (1 << n) - 1
+
+def count(cols, left, right):
+    if cols == full:
+        return 1
+    free = full & ~(cols | left | right)
+    total = 0
+    while free:
+        bit = free & -free
+        free -= bit
+        total += count(cols | bit, (left | bit) << 1 & full, (right | bit) >> 1)
+    return total
+print(count(0, 0, 0))
+
+# 100번 정답 코드
+import heapq
+n, m = map(int, input().split())
+graph = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v, cost = map(int, input().split())
+    graph[u].append((v, cost))
+start, end = map(int, input().split())
+dist = {start: 0}
+heap = [(0, start)]
+while heap:
+    cost, u = heapq.heappop(heap)
+    if cost != dist[u]:
+        continue
+    if u == end:
+        break
+    for v, w in graph[u]:
+        new = cost + w
+        if v not in dist or new < dist[v]:
+            dist[v] = new
+            heapq.heappush(heap, (new, v))
+print(dist.get(end, -1))

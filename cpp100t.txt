@@ -1,0 +1,2822 @@
+// 001번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    cout<<"Hello, CPP!\n";
+    return 0;
+}
+
+// 002번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    cout<<"이름: "<<line()<<'\n';
+    return 0;
+}
+
+// 003번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    cout<<a+b;
+    return 0;
+}
+
+// 004번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+ll floor_div(ll a, ll b) {
+    ll q = a / b, r = a % b;
+    return q - (r != 0 && ((r < 0) != (b < 0)));
+}
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    cout<<a+b<<'\n'<<a-b<<'\n'<<a*b<<'\n'<<floor_div(a,b);
+    return 0;
+}
+
+// 005번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+ll floor_div(ll a, ll b) {
+    ll q = a / b, r = a % b;
+    return q - (r != 0 && ((r < 0) != (b < 0)));
+}
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    auto q=floor_div(a,b);
+    cout<<q<<' '<<a-q*b;
+    return 0;
+}
+
+// 006번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    cout<<a*b;
+    return 0;
+}
+
+// 007번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll n;
+    cin>>n;
+    cout<<n/60<<"분 "<<n%60<<"초";
+    return 0;
+}
+
+// 008번 정답 코드
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll a,b,c;
+    cin>>a>>b>>c;
+    cout<<fixed<<setprecision(2)<<(a+b+c)/3.0;
+    return 0;
+}
+
+// 009번 정답 코드
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    double c;
+    cin>>c;
+    cout<<fixed<<setprecision(1)<<c*9/5+32;
+    return 0;
+}
+
+// 010번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll x,y,dx,dy;
+    cin>>x>>y>>dx>>dy;
+    cout<<x+dx<<' '<<y+dy;
+    return 0;
+}
+
+// 011번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll n;
+    cin>>n;
+    cout<<(n%2?"홀수":"짝수");
+    return 0;
+}
+
+// 012번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll n;
+    cin>>n;
+    cout<<(n>0?"양수":n<0?"음수":"0");
+    return 0;
+}
+
+// 013번 정답 코드
+#include <algorithm>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    if(a==b) cout<<"같음";
+    else cout<<max(a,b);
+    return 0;
+}
+
+// 014번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    cout<<(n>=60?"합격":"불합격");
+    return 0;
+}
+
+// 015번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    cout<<(n>=90?'A':n>=80?'B':n>=70?'C':n>=60?'D':'F');
+    return 0;
+}
+
+// 016번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll n;
+    cin>>n;
+    cout<<(n%15==0?"BOTH":n%3==0?"THREE":n%5==0?"FIVE":"NONE");
+    return 0;
+}
+
+// 017번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    auto a=read_list<ll>();
+    sort(a.begin(),a.end());
+    yes(a[0]+a[1]>a[2]);
+    return 0;
+}
+
+// 018번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    ll y;
+    cin>>y;
+    yes(y%400==0||(y%4==0&&y%100!=0));
+    return 0;
+}
+
+// 019번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    sort(a.begin(),a.end());
+    cout<<a[1];
+    return 0;
+}
+
+// 020번 정답 코드
+#include <iostream>
+#include <map>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    string a,b;
+    cin>>a>>b;
+    map<string,string> wins{ {
+        "가위","보"
+    },{"바위","가위"},{"보","바위"}};
+    cout<<(a==b?"무":wins.at(a)==b?"승":"패");
+    return 0;
+}
+
+// 021번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    for(int i=1;i<=n;++i) cout<<i<<'\n';
+    return 0;
+}
+
+// 022번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    for(int i=2;i<=n;i+=2) cout<<i<<'\n';
+    return 0;
+}
+
+// 023번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    ll n,sum=0;
+    cin>>n;
+    for(ll i=1;i<=n;++i) sum+=i;
+    cout<<sum;
+    return 0;
+}
+
+// 024번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    for(int i=1;i<=9;++i) cout<<n<<" x "<<i<<" = "<<n*i<<'\n';
+    return 0;
+}
+
+// 025번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    for(int i=1;i<=n;++i) cout<<string(i,'*')<<'\n';
+    return 0;
+}
+
+// 026번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+// 음이 아닌 큰 정수: 10억 단위로 나누어 저장합니다.
+class Big {
+    static constexpr unsigned base = 1000000000;
+    vector<unsigned> digits;
+public:
+    Big(unsigned x = 0) : digits{ x % base } {
+        if (x >= base) digits.push_back(x / base);
+    }
+    Big& operator+=(const Big& other) {
+        size_t n = max(digits.size(), other.digits.size());
+        digits.resize(n);
+        unsigned carry = 0;
+        for (size_t i = 0; i < n; ++i) {
+            unsigned sum = digits[i] + carry + (i < other.digits.size() ? other.digits[i] : 0);
+            digits[i] = sum % base;
+            carry = sum / base;
+        }
+        if (carry) digits.push_back(carry);
+        return *this;
+    }
+    Big& operator*=(unsigned x) {
+        unsigned long long carry = 0;
+        for (auto& d : digits) {
+            carry += static_cast<unsigned long long>(d) * x;
+            d = carry % base;
+            carry /= base;
+        }
+        while (carry) {
+            digits.push_back(carry % base);
+            carry /= base;
+        }
+        return *this;
+    }
+    friend Big operator+(Big a, const Big& b) { return a += b; }
+    friend ostream& operator<<(ostream& out, const Big& n) {
+        out << n.digits.back();
+        char fill = out.fill('0');
+        for (size_t i = n.digits.size() - 1; i > 0; --i) out << setw(9) << n.digits[i-1];
+        out.fill(fill);
+        return out;
+    }
+};
+
+int main() {
+    int n;
+    cin>>n;
+    Big p=1;
+    for(int i=2;i<=n;++i) p*=i;
+    cout<<p;
+    return 0;
+}
+
+// 027번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    string s;
+    cin>>s;
+    int sum=0;
+    for(char c:s) if(c>='0'&&c<='9') sum+=c-'0';
+    cout<<sum;
+    return 0;
+}
+
+// 028번 정답 코드
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    ll n;
+    cin>>n;
+    vector<ll> a;
+    for(ll i=1;i<=n;++i) if(n%i==0) a.push_back(i);
+    print(a);
+    return 0;
+}
+
+// 029번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+bool prime(ll n) {
+    if (n < 2) return false;
+    for (ll d = 2; d <= n / d; ++d) if (n % d == 0) return false;
+    return true;
+}
+
+int main() {
+    ll n;
+    cin>>n;
+    yes(prime(n));
+    return 0;
+}
+
+// 030번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+// 음이 아닌 큰 정수: 10억 단위로 나누어 저장합니다.
+class Big {
+    static constexpr unsigned base = 1000000000;
+    vector<unsigned> digits;
+public:
+    Big(unsigned x = 0) : digits{ x % base } {
+        if (x >= base) digits.push_back(x / base);
+    }
+    Big& operator+=(const Big& other) {
+        size_t n = max(digits.size(), other.digits.size());
+        digits.resize(n);
+        unsigned carry = 0;
+        for (size_t i = 0; i < n; ++i) {
+            unsigned sum = digits[i] + carry + (i < other.digits.size() ? other.digits[i] : 0);
+            digits[i] = sum % base;
+            carry = sum / base;
+        }
+        if (carry) digits.push_back(carry);
+        return *this;
+    }
+    Big& operator*=(unsigned x) {
+        unsigned long long carry = 0;
+        for (auto& d : digits) {
+            carry += static_cast<unsigned long long>(d) * x;
+            d = carry % base;
+            carry /= base;
+        }
+        while (carry) {
+            digits.push_back(carry % base);
+            carry /= base;
+        }
+        return *this;
+    }
+    friend Big operator+(Big a, const Big& b) { return a += b; }
+    friend ostream& operator<<(ostream& out, const Big& n) {
+        out << n.digits.back();
+        char fill = out.fill('0');
+        for (size_t i = n.digits.size() - 1; i > 0; --i) out << setw(9) << n.digits[i-1];
+        out.fill(fill);
+        return out;
+    }
+};
+
+int main() {
+    int n;
+    cin>>n;
+    Big a=0,b=1;
+    for(int i=0;i<n;++i) {
+        if(i) cout<<' ';
+        cout<<a;
+        Big t=a+b;
+        a=b;
+        b=t;
+    }
+    return 0;
+}
+
+// 031번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+vector<string> utf8_chars(const string& s) {
+    vector<string> result;
+    for (size_t i = 0; i < s.size();) {
+        size_t j = i + 1;
+        while (j < s.size() && (static_cast<unsigned char>(s[j]) & 0xc0) == 0x80) ++j;
+        result.push_back(s.substr(i, j - i));
+        i = j;
+    }
+    return result;
+}
+
+int main() {
+    auto a=utf8_chars(line());
+    reverse(a.begin(),a.end());
+    for(const auto& c:a) cout<<c;
+    return 0;
+}
+
+// 032번 정답 코드
+#include <cctype>
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    string s=line();
+    for(char& c:s) {
+        unsigned char u=c;
+        if(islower(u)) c=toupper(u);
+        else if(isupper(u)) c=tolower(u);
+    } cout<<s;
+    return 0;
+}
+
+// 033번 정답 코드
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    int n=0;
+    for(unsigned char c:line()) if(string("aeiou").find(static_cast<char>(tolower(c)))!=string::npos) ++n;
+    cout<<n;
+    return 0;
+}
+
+// 034번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    cout<<read_list<string>().size();
+    return 0;
+}
+
+// 035번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+vector<string> utf8_chars(const string& s) {
+    vector<string> result;
+    for (size_t i = 0; i < s.size();) {
+        size_t j = i + 1;
+        while (j < s.size() && (static_cast<unsigned char>(s[j]) & 0xc0) == 0x80) ++j;
+        result.push_back(s.substr(i, j - i));
+        i = j;
+    }
+    return result;
+}
+
+int main() {
+    string s=line(), needle=line();
+    size_t count=0;
+    if(needle.empty()) count=utf8_chars(s).size()+1;
+    else for(size_t i=0;(i=s.find(needle,i))!=string::npos;i+=needle.size()) ++count;
+    cout<<count;
+    return 0;
+}
+
+// 036번 정답 코드
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+vector<string> utf8_chars(const string& s) {
+    vector<string> result;
+    for (size_t i = 0; i < s.size();) {
+        size_t j = i + 1;
+        while (j < s.size() && (static_cast<unsigned char>(s[j]) & 0xc0) == 0x80) ++j;
+        result.push_back(s.substr(i, j - i));
+        i = j;
+    }
+    return result;
+}
+
+int main() {
+    string s;
+    for(unsigned char c:line()) if(c!=' ') s+=static_cast<char>(tolower(c));
+    auto a=utf8_chars(s),b=a;
+    reverse(b.begin(),b.end());
+    yes(a==b);
+    return 0;
+}
+
+// 037번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<string>();
+    auto it=max_element(a.begin(),a.end(),[](const string& x,const string& y) {
+        return x.size()<y.size();
+    });
+    cout<<*it;
+    return 0;
+}
+
+// 038번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    string s=line();
+    for(size_t i=0,j;i<s.size();i=j) {
+        j=i+1;
+        while(j<s.size()&&s[j]==s[i]) ++j;
+        cout<<s[i]<<j-i;
+    }
+    return 0;
+}
+
+// 039번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    for(char c:line()) cout<<(c==' '?' ':c=='z'?'a':static_cast<char>(c+1));
+    return 0;
+}
+
+// 040번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    int balance=0;
+    for(char c:line()) {
+        balance+=c=='('?1:-1;
+        if(balance<0) break;
+    } yes(balance==0);
+    return 0;
+}
+
+// 041번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    auto [lo,hi]=minmax_element(a.begin(),a.end());
+    cout<<*lo<<' '<<*hi;
+    return 0;
+}
+
+// 042번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    ll sum=accumulate(a.begin(),a.end(),0LL);
+    cout<<count_if(a.begin(),a.end(),[&](ll x) {
+        return x*static_cast<ll>(a.size())>sum;
+    });
+    return 0;
+}
+
+// 043번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    set<ll> seen;
+    vector<ll> result;
+    for(ll x:read_list<ll>()) if(seen.insert(x).second) result.push_back(x);
+    print(result);
+    return 0;
+}
+
+// 044번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    set<ll> s(a.begin(),a.end());
+    cout<<*next(s.rbegin());
+    return 0;
+}
+
+// 045번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    auto a=read_list<string>();
+    sort(a.begin(),a.end(),[](const string& x,const string& y) {
+        return x.size()==y.size()?x<y:x.size()<y.size();
+    });
+    print(a);
+    return 0;
+}
+
+// 046번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    sort(a.begin(),a.end());
+    auto n=a.size();
+    cout<<fixed<<setprecision(1)<<(a[(n-1)/2]+a[n/2])/2.0;
+    return 0;
+}
+
+// 047번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    auto a=read_list<string>();
+    if(!a.empty()) rotate(a.begin(),a.end()-1,a.end());
+    print(a);
+    return 0;
+}
+
+// 048번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int r,c;
+    cin>>r>>c;
+    for(int i=0;i<r;++i) {
+        ll sum=0,x;
+        for(int j=0;j<c;++j) {
+            cin>>x;
+            sum+=x;
+        } cout<<sum<<'\n';
+    }
+    return 0;
+}
+
+// 049번 정답 코드
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    int r,c;
+    cin>>r>>c;
+    vector<vector<ll>> a(c,vector<ll>(r));
+    for(int i=0;i<r;++i) for(int j=0;j<c;++j) cin>>a[j][i];
+    for(auto& row:a) print(row);
+    return 0;
+}
+
+// 050번 정답 코드
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    int r,c;
+    cin>>r>>c;
+    vector<vector<ll>> a(r,vector<ll>(c));
+    for(auto& row:a) for(ll& x:row) cin>>x;
+    for(auto& row:a) {
+        for(ll& x:row) {
+            ll y;
+            cin>>y;
+            x+=y;
+        } print(row);
+    }
+    return 0;
+}
+
+// 051번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    cout<<set<ll>(a.begin(),a.end()).size();
+    return 0;
+}
+
+// 052번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    auto a=read_list<ll>(),b=read_list<ll>();
+    set<ll> x(a.begin(),a.end()),y(b.begin(),b.end());
+    vector<ll> r;
+    set_intersection(x.begin(),x.end(),y.begin(),y.end(),back_inserter(r));
+    if(r.empty()) cout<<"NONE";
+    else print(r);
+    return 0;
+}
+
+// 053번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+template<class T>
+void print(const vector<T>& a) {
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) cout << ' ';
+        cout << a[i];
+    }
+    cout << '\n';
+}
+
+int main() {
+    auto a=read_list<ll>(),b=read_list<ll>();
+    set<ll> x(a.begin(),a.end()),y(b.begin(),b.end());
+    vector<ll> r;
+    set_symmetric_difference(x.begin(),x.end(),y.begin(),y.end(),back_inserter(r));
+    if(r.empty()) cout<<"NONE";
+    else print(r);
+    return 0;
+}
+
+// 054번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <map>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    map<string,int> d;
+    for(auto& w:read_list<string>()) ++d[w];
+    for(auto& [w,n]:d) cout<<w<<' '<<n<<'\n';
+    return 0;
+}
+
+// 055번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <map>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    map<ll,int> d;
+    for(ll x:read_list<ll>()) ++d[x];
+    auto it=max_element(d.begin(),d.end(),[](const auto& a,const auto& b) {
+        return a.second<b.second;
+    });
+    cout<<it->first;
+    return 0;
+}
+
+// 056번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    int n;
+    cin>>n;
+    map<string,ll> d;
+    while(n--) {
+        string s;
+        ll x;
+        cin>>s>>x;
+        d[s]=x;
+    } cin.ignore(numeric_limits<streamsize>::max(),'\n');
+    string key=line();
+    auto it=d.find(key);
+    if(it==d.end()) cout<<"없음";
+    else cout<<it->second;
+    return 0;
+}
+
+// 057번 정답 코드
+#include <iostream>
+#include <map>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    map<string,ll> d;
+    while(n--) {
+        string s;
+        ll x;
+        cin>>s>>x;
+        d[s]+=x;
+    } for(auto& [s,x]:d) cout<<s<<' '<<x<<'\n';
+    return 0;
+}
+
+// 058번 정답 코드
+#include <iostream>
+#include <map>
+#include <set>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    map<string,set<string>> d;
+    while(n--) {
+        string name,subject;
+        cin>>name>>subject;
+        d[name].insert(subject);
+    } for(auto& [name,subjects]:d) cout<<name<<' '<<subjects.size()<<'\n';
+    return 0;
+}
+
+// 059번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    string a=line(),b=line();
+    sort(a.begin(),a.end());
+    sort(b.begin(),b.end());
+    yes(a==b);
+    return 0;
+}
+
+// 060번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <map>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    map<string,ll> d;
+    while(n--) {
+        string name;
+        ll score;
+        cin>>name>>score;
+        d[name]=score;
+    } ll best=max_element(d.begin(),d.end(),[](const auto& a,const auto& b) {
+        return a.second<b.second;
+    })->second;
+    for(auto& [name,score]:d) if(score==best) cout<<name<<'\n';
+    return 0;
+}
+
+// 061번 정답 코드
+#include <algorithm>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    auto max_of_three=[](ll a,ll b,ll c) {
+        return max({a,b,c});
+    };
+    ll a,b,c;
+    cin>>a>>b>>c;
+    cout<<max_of_three(a,b,c);
+    return 0;
+}
+
+// 062번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+ll euclid(ll a, ll b) {
+    while (b) {
+        ll r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    ll a,b;
+    cin>>a>>b;
+    cout<<euclid(a,b);
+    return 0;
+}
+
+// 063번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+ll euclid(ll a, ll b) {
+    while (b) {
+        ll r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    auto lcm_value=[](ll a,ll b) {
+        return a/euclid(a,b)*b;
+    };
+    ll a,b;
+    cin>>a>>b;
+    cout<<lcm_value(a,b);
+    return 0;
+}
+
+// 064번 정답 코드
+#include <algorithm>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+bool prime(ll n) {
+    if (n < 2) return false;
+    for (ll d = 2; d <= n / d; ++d) if (n % d == 0) return false;
+    return true;
+}
+
+int main() {
+    ll n,count=0;
+    cin>>n;
+    for(ll i=2;i<=n;++i) if(prime(i)) ++count;
+    cout<<count;
+    return 0;
+}
+
+// 065번 정답 코드
+#include <array>
+#include <cctype>
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    auto count_chars=[](const string& s) {
+        array<int,3> a{};
+        for(unsigned char c:s) ++a[isalpha(c)?0:isdigit(c)?1:2];
+        return a;
+    };
+    auto [a,d,o]=count_chars(line());
+    cout<<a<<' '<<d<<' '<<o;
+    return 0;
+}
+
+// 066번 정답 코드
+#include <functional>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    function<ll(int)> factorial=[&](int n) {
+        return n<2?1LL:n*factorial(n-1);
+    };
+    int n;
+    cin>>n;
+    cout<<factorial(n);
+    return 0;
+}
+
+// 067번 정답 코드
+#include <functional>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    function<ll(ll)> digit_sum=[&](ll n) {
+        return n<10?n:n%10+digit_sum(n/10);
+    };
+    ll n;
+    cin>>n;
+    cout<<digit_sum(n);
+    return 0;
+}
+
+// 068번 정답 코드
+#include <functional>
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    function<string(ll)> binary=[&](ll n) {
+        return n<2?to_string(n):binary(n/2)+to_string(n%2);
+    };
+    ll n;
+    cin>>n;
+    cout<<binary(n);
+    return 0;
+}
+
+// 069번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto interval_sum=[](const vector<ll>& a,int l,int r) {
+        return accumulate(a.begin()+l-1,a.begin()+r,0LL);
+    };
+    auto a=read_list<ll>();
+    int q,l,r;
+    cin>>q;
+    while(q--) {
+        cin>>l>>r;
+        cout<<interval_sum(a,l,r)<<'\n';
+    }
+    return 0;
+}
+
+// 070번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+ll floor_div(ll a, ll b) {
+    ll q = a / b, r = a % b;
+    return q - (r != 0 && ((r < 0) != (b < 0)));
+}
+
+int main() {
+    auto calculate=[](ll a,const string& op,ll b)->string {
+        if(op=="+") return to_string(a+b);
+        if(op=="-") return to_string(a-b);
+        if(op=="*") return to_string(a*b);
+        return b?to_string(floor_div(a,b)):"ERROR";
+    };
+    ll a,b;
+    string op;
+    cin>>a>>op>>b;
+    cout<<calculate(a,op,b);
+    return 0;
+}
+
+// 071번 정답 코드
+#include <cctype>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+bool parse_integer(const string& s, ll& value) {
+    string normalized;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] != '_') normalized += s[i];
+        else if (i == 0 || i+1 == s.size() ||
+                 !isdigit(static_cast<unsigned char>(s[i-1])) ||
+                 !isdigit(static_cast<unsigned char>(s[i+1]))) return false;
+    }
+    istringstream in(normalized);
+    if (!(in >> value)) return false;
+    in >> ws;
+    return in.eof();
+}
+
+int main() {
+    ll n;
+    if(parse_integer(line(),n)) cout<<n;
+    else cout<<"INVALID";
+    return 0;
+}
+
+// 072번 정답 코드
+#include <cctype>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+ll floor_div(ll a, ll b) {
+    ll q = a / b, r = a % b;
+    return q - (r != 0 && ((r < 0) != (b < 0)));
+}
+
+bool parse_integer(const string& s, ll& value) {
+    string normalized;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] != '_') normalized += s[i];
+        else if (i == 0 || i+1 == s.size() ||
+                 !isdigit(static_cast<unsigned char>(s[i-1])) ||
+                 !isdigit(static_cast<unsigned char>(s[i+1]))) return false;
+    }
+    istringstream in(normalized);
+    if (!(in >> value)) return false;
+    in >> ws;
+    return in.eof();
+}
+
+int main() {
+    int n=stoi(line());
+    while(n--) {
+        auto a=read_list<string>();
+        ll x,y;
+        if(a.size()!=2||!parse_integer(a[0],x)||!parse_integer(a[1],y)||!y) cout<<"ERROR\n";
+        else cout<<floor_div(x,y)<<'\n';
+    }
+    return 0;
+}
+
+// 073번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    int n=stoi(line()),count=0;
+    while(n--) if(!read_list<string>().empty()) ++count;
+    cout<<count;
+    return 0;
+}
+
+// 074번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    int n=stoi(line());
+    line();
+    ll sum=0,best=numeric_limits<ll>::min();
+    for(int i=0;i<n;++i) {
+        auto s=line();
+        ll x=stoll(s.substr(s.find(',')+1));
+        sum+=x;
+        best=max(best,x);
+    } cout<<best<<'\n'<<fixed<<setprecision(2)<<static_cast<double>(sum)/n;
+    return 0;
+}
+
+// 075번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    map<string,int> d{ {
+        "INFO",0
+    },{"WARN",0},{"ERROR",0}};
+    int n=stoi(line());
+    while(n--) {
+        istringstream in(line());
+        string level;
+        in>>level;
+        if(d.count(level)) ++d[level];
+    } cout<<d["INFO"]<<' '<<d["WARN"]<<' '<<d["ERROR"];
+    return 0;
+}
+
+// 076번 정답 코드
+#include <iostream>
+#include <sstream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    int n=stoi(line());
+    ll total=0;
+    while(n--) {
+        istringstream in(line());
+        string name,price,qty;
+        getline(in,name,',');
+        getline(in,price,',');
+        getline(in,qty);
+        total+=stoll(price)*stoll(qty);
+    } cout<<total;
+    return 0;
+}
+
+// 077번 정답 코드
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    class Rectangle {
+        ll w,h;
+        public: Rectangle(ll w,ll h):w(w),h(h) {
+        } ll area()const {
+            return w*h;
+        } ll perimeter()const {
+            return 2*(w+h);
+        }
+    };
+    ll w,h;
+    cin>>w>>h;
+    Rectangle r(w,h);
+    cout<<r.area()<<' '<<r.perimeter();
+    return 0;
+}
+
+// 078번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    class ScoreBoard {
+        vector<ll> scores;
+        public: void add(ll score) {
+            scores.push_back(score);
+        } ll highest()const {
+            return *max_element(scores.begin(),scores.end());
+        }
+    };
+    ScoreBoard board;
+    for(ll x:read_list<ll>()) board.add(x);
+    cout<<board.highest();
+    return 0;
+}
+
+// 079번 정답 코드
+#include <iostream>
+#include <map>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    map<string,ll> stock;
+    while(n--) {
+        string op,name;
+        ll q;
+        cin>>op>>name>>q;
+        if(op=="ADD") stock[name]+=q;
+        else if(stock[name]>=q) stock[name]-=q;
+    } bool empty=true;
+    for(auto& [name,q]:stock) if(q>0) {
+        cout<<name<<' '<<q<<'\n';
+        empty=false;
+    } if(empty) cout<<"EMPTY";
+    return 0;
+}
+
+// 080번 정답 코드
+#include <iostream>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    class Account {
+        ll balance;
+        public: explicit Account(ll b):balance(b) {
+        } void deposit(ll x) {
+            balance+=x;
+        } void withdraw(ll x) {
+            if(x<=balance) balance-=x;
+        } ll get_balance()const {
+            return balance;
+        }
+    };
+    ll b;
+    int n;
+    cin>>b>>n;
+    Account account(b);
+    while(n--) {
+        string op;
+        ll x;
+        cin>>op>>x;
+        if(op=="DEPOSIT") account.deposit(x);
+        else account.withdraw(x);
+    } cout<<account.get_balance();
+    return 0;
+}
+
+// 081번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    ll target;
+    cin>>target;
+    int lo=0,hi=static_cast<int>(a.size())-1,answer=-1;
+    while(lo<=hi) {
+        int m=lo+(hi-lo)/2;
+        if(a[m]==target) {
+            answer=m;
+            break;
+        } if(a[m]<target) lo=m+1;
+        else hi=m-1;
+    } cout<<answer;
+    return 0;
+}
+
+// 082번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    ll target;
+    cin>>target;
+    int lo=0,hi=a.size();
+    while(lo<hi) {
+        int m=lo+(hi-lo)/2;
+        if(a[m]<target) lo=m+1;
+        else hi=m;
+    } cout<<(lo<static_cast<int>(a.size())&&a[lo]==target?lo:-1);
+    return 0;
+}
+
+// 083번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    auto a=read_list<ll>();
+    ll t;
+    cin>>t;
+    set<ll> seen;
+    bool found=false;
+    for(ll x:a) {
+        if(seen.count(t-x)) {
+            found=true;
+            break;
+        } seen.insert(x);
+    } yes(found);
+    return 0;
+}
+
+// 084번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    vector<ll> p{0};
+    for(ll x:read_list<ll>()) p.push_back(p.back()+x);
+    int q,l,r;
+    cin>>q;
+    while(q--) {
+        cin>>l>>r;
+        cout<<p[r]-p[l-1]<<'\n';
+    }
+    return 0;
+}
+
+// 085번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    size_t k;
+    cin>>k;
+    ll window=accumulate(a.begin(),a.begin()+k,0LL),best=window;
+    for(size_t i=k;i<a.size();++i) {
+        window+=a[i]-a[i-k];
+        best=max(best,window);
+    } cout<<best;
+    return 0;
+}
+
+// 086번 정답 코드
+#include <iostream>
+#include <map>
+#include <stack>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+void yes(bool ok) { cout << (ok ? "YES" : "NO"); }
+
+int main() {
+    stack<char> s;
+    map<char,char> pairs{ {
+        ')','('
+    },{']','['},{'}','{'}};
+    for(char c:line()) {
+        if(c=='('||c=='['||c=='{') s.push(c);
+        else if(s.empty()||s.top()!=pairs.at(c)) {
+            yes(false);
+            return 0;
+        } else s.pop();
+    } yes(s.empty());
+    return 0;
+}
+
+// 087번 정답 코드
+#include <iostream>
+#include <queue>
+#include <string>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    queue<string> q;
+    while(n--) {
+        string cmd,name;
+        cin>>cmd;
+        if(cmd=="JOIN") {
+            cin>>name;
+            q.push(name);
+        } else if(q.empty()) cout<<"EMPTY\n";
+        else {
+            cout<<q.front()<<'\n';
+            q.pop();
+        }
+    }
+    return 0;
+}
+
+// 088번 정답 코드
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <stack>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    stack<ll> s;
+    for(auto& t:read_list<string>()) {
+        if(t!="+"&&t!="-"&&t!="*") {
+            s.push(stoll(t));
+            continue;
+        } ll b=s.top();
+        s.pop();
+        ll a=s.top();
+        s.pop();
+        s.push(t=="+"?a+b:t=="-"?a-b:a*b);
+    } cout<<s.top();
+    return 0;
+}
+
+// 089번 정답 코드
+#include <iostream>
+#include <stack>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n,m;
+    cin>>n>>m;
+    vector<vector<int>> g(n+1);
+    while(m--) {
+        int u,v;
+        cin>>u>>v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    } vector<bool> seen(n+1);
+    int total=0;
+    for(int root=1;root<=n;++root) {
+        if(seen[root]) continue;
+        ++total;
+        stack<int> s;
+        s.push(root);
+        seen[root]=true;
+        while(!s.empty()) {
+            int u=s.top();
+            s.pop();
+            for(int v:g[u]) if(!seen[v]) {
+                seen[v]=true;
+                s.push(v);
+            }
+        }
+    } cout<<total;
+    return 0;
+}
+
+// 090번 정답 코드
+#include <iostream>
+#include <queue>
+#include <string>
+#include <utility>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int r,c;
+    cin>>r>>c;
+    vector<string> g(r);
+    vector<vector<int>> d(r,vector<int>(c,-1));
+    queue<pair<int,int>> q;
+    for(int i=0;i<r;++i) {
+        cin>>g[i];
+        for(int j=0;j<c;++j) if(g[i][j]=='S') {
+            q.push({i,j});
+            d[i][j]=0;
+        }
+    } const int dx[]={1,-1,0,0},dy[]={0,0,1,-1};
+    while(!q.empty()) {
+        auto [x,y]=q.front();
+        q.pop();
+        if(g[x][y]=='E') {
+            cout<<d[x][y]<<'\n';
+            return 0;
+        } for(int k=0;k<4;++k) {
+            int i=x+dx[k],j=y+dy[k];
+            if(i>=0&&i<r&&j>=0&&j<c&&g[i][j]!='#'&&d[i][j]<0) {
+                d[i][j]=d[x][y]+1;
+                q.push({i,j});
+            }
+        }
+    } cout<<-1;
+    return 0;
+}
+
+// 091번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+// 음이 아닌 큰 정수: 10억 단위로 나누어 저장합니다.
+class Big {
+    static constexpr unsigned base = 1000000000;
+    vector<unsigned> digits;
+public:
+    Big(unsigned x = 0) : digits{ x % base } {
+        if (x >= base) digits.push_back(x / base);
+    }
+    Big& operator+=(const Big& other) {
+        size_t n = max(digits.size(), other.digits.size());
+        digits.resize(n);
+        unsigned carry = 0;
+        for (size_t i = 0; i < n; ++i) {
+            unsigned sum = digits[i] + carry + (i < other.digits.size() ? other.digits[i] : 0);
+            digits[i] = sum % base;
+            carry = sum / base;
+        }
+        if (carry) digits.push_back(carry);
+        return *this;
+    }
+    Big& operator*=(unsigned x) {
+        unsigned long long carry = 0;
+        for (auto& d : digits) {
+            carry += static_cast<unsigned long long>(d) * x;
+            d = carry % base;
+            carry /= base;
+        }
+        while (carry) {
+            digits.push_back(carry % base);
+            carry /= base;
+        }
+        return *this;
+    }
+    friend Big operator+(Big a, const Big& b) { return a += b; }
+    friend ostream& operator<<(ostream& out, const Big& n) {
+        out << n.digits.back();
+        char fill = out.fill('0');
+        for (size_t i = n.digits.size() - 1; i > 0; --i) out << setw(9) << n.digits[i-1];
+        out.fill(fill);
+        return out;
+    }
+};
+
+int main() {
+    int n;
+    cin>>n;
+    Big a=1,b=1;
+    while(n--) {
+        Big t=a+b;
+        a=b;
+        b=t;
+    } cout<<a;
+    return 0;
+}
+
+// 092번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto coins=read_list<int>();
+    int t;
+    cin>>t;
+    vector<int> dp(t+1,t+1);
+    dp[0]=0;
+    for(int x=1;x<=t;++x) for(int c:coins) if(c<=x) dp[x]=min(dp[x],dp[x-c]+1);
+    cout<<(dp[t]<=t?dp[t]:-1);
+    return 0;
+}
+
+// 093번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    ll end=a[0],best=end;
+    for(size_t i=1;i<a.size();++i) {
+        end=max(a[i],end+a[i]);
+        best=max(best,end);
+    } cout<<best;
+    return 0;
+}
+
+// 094번 정답 코드
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+// 음이 아닌 큰 정수: 10억 단위로 나누어 저장합니다.
+class Big {
+    static constexpr unsigned base = 1000000000;
+    vector<unsigned> digits;
+public:
+    Big(unsigned x = 0) : digits{ x % base } {
+        if (x >= base) digits.push_back(x / base);
+    }
+    Big& operator+=(const Big& other) {
+        size_t n = max(digits.size(), other.digits.size());
+        digits.resize(n);
+        unsigned carry = 0;
+        for (size_t i = 0; i < n; ++i) {
+            unsigned sum = digits[i] + carry + (i < other.digits.size() ? other.digits[i] : 0);
+            digits[i] = sum % base;
+            carry = sum / base;
+        }
+        if (carry) digits.push_back(carry);
+        return *this;
+    }
+    Big& operator*=(unsigned x) {
+        unsigned long long carry = 0;
+        for (auto& d : digits) {
+            carry += static_cast<unsigned long long>(d) * x;
+            d = carry % base;
+            carry /= base;
+        }
+        while (carry) {
+            digits.push_back(carry % base);
+            carry /= base;
+        }
+        return *this;
+    }
+    friend Big operator+(Big a, const Big& b) { return a += b; }
+    friend ostream& operator<<(ostream& out, const Big& n) {
+        out << n.digits.back();
+        char fill = out.fill('0');
+        for (size_t i = n.digits.size() - 1; i > 0; --i) out << setw(9) << n.digits[i-1];
+        out.fill(fill);
+        return out;
+    }
+};
+
+int main() {
+    int r,c;
+    cin>>r>>c;
+    vector<Big> dp(c);
+    dp[0]=1;
+    while(r--) {
+        string row;
+        cin>>row;
+        for(int j=0;j<c;++j) if(row[j]=='#') dp[j]=0;
+        else if(j>0) dp[j]+=dp[j-1];
+    } cout<<dp.back();
+    return 0;
+}
+
+// 095번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n,w;
+    cin>>n>>w;
+    vector<ll> dp(w+1);
+    while(n--) {
+        int weight;
+        ll value;
+        cin>>weight>>value;
+        for(int cap=w;cap>=weight;--cap) dp[cap]=max(dp[cap],dp[cap-weight]+value);
+    } cout<<dp[w];
+    return 0;
+}
+
+// 096번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    vector<ll> tails;
+    for(ll x:read_list<ll>()) {
+        auto it=lower_bound(tails.begin(),tails.end(),x);
+        if(it==tails.end()) tails.push_back(x);
+        else *it=x;
+    } cout<<tails.size();
+    return 0;
+}
+
+// 097번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <utility>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+int main() {
+    string a=line(),b=line();
+    vector<int> dp(b.size()+1);
+    iota(dp.begin(),dp.end(),0);
+    for(size_t i=1;i<=a.size();++i) {
+        vector<int> row(b.size()+1);
+        row[0]=i;
+        for(size_t j=1;j<=b.size();++j) row[j]=min({row[j-1]+1,dp[j]+1,dp[j-1]+(a[i-1]!=b[j-1])});
+        dp.swap(row);
+    } cout<<dp.back();
+    return 0;
+}
+
+// 098번 정답 코드
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <map>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+string line() {
+    string s;
+    getline(cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    return s;
+}
+
+template<class T>
+vector<T> read_list() {
+    istringstream in(line());
+    return vector<T>(istream_iterator<T>(in), istream_iterator<T>());
+}
+
+int main() {
+    auto a=read_list<ll>();
+    ll target;
+    cin>>target;
+    map<ll,ll> ways{ {
+        0,1
+    }
+    };
+    for(ll x:a) {
+        map<ll,ll> added;
+        for(auto [sum,count]:ways) if(x<=target-sum) added[sum+x]=count;
+        for(auto [sum,count]:added) ways[sum]+=count;
+    } cout<<ways[target];
+    return 0;
+}
+
+// 099번 정답 코드
+#include <algorithm>
+#include <functional>
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n;
+    cin>>n;
+    int full=(1<<n)-1;
+    function<int(int,int,int)> count=[&](int cols,int left,int right) {
+        if(cols==full) return 1;
+        int free=full&~(cols|left|right),total=0;
+        while(free) {
+            int bit=free&-free;
+            free-=bit;
+            total+=count(cols|bit,((left|bit)<<1)&full,(right|bit)>>1);
+        } return total;
+    };
+    cout<<count(0,0,0);
+    return 0;
+}
+
+// 100번 정답 코드
+#include <algorithm>
+#include <functional>
+#include <iostream>
+#include <limits>
+#include <queue>
+#include <utility>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+int main() {
+    int n,m;
+    cin>>n>>m;
+    using Edge=pair<ll,int>;
+    vector<vector<Edge>> g(n+1);
+    while(m--) {
+        int u,v;
+        ll w;
+        cin>>u>>v>>w;
+        g[u].push_back({w,v});
+    } int s,t;
+    cin>>s>>t;
+    const ll inf=numeric_limits<ll>::max();
+    vector<ll> d(n+1,inf);
+    priority_queue<Edge,vector<Edge>,greater<Edge>> q;
+    d[s]=0;
+    q.push({0,s});
+    while(!q.empty()) {
+        auto [cost,u]=q.top();
+        q.pop();
+        if(cost!=d[u]) continue;
+        if(u==t) break;
+        for(auto [w,v]:g[u]) if(w<inf-cost&&cost+w<d[v]) {
+            d[v]=cost+w;
+            q.push({d[v],v});
+        }
+    } cout<<(d[t]==inf?-1:d[t]);
+    return 0;
+}
